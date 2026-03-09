@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advisory Desk — Synthèse Allocation & Sélection de Fonds | AXA Wealth Management</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFBFD;
+    --surface: #FFFFFF;
+    --surface-alt: #F3F6FB;
+    --border: #E2E8F0;
+    --border-light: #EDF2F7;
+    --text: #1A202C;
+    --text-muted: #64748B;
+    --text-dim: #94A3B8;
+    --axa-blue: #00008F;
+    --axa-blue-light: #2563EB;
+    --axa-blue-soft: #EBF0FF;
+    --axa-red: #FF1721;
+    --green: #059669;
+    --green-light: #D1FAE5;
+    --red: #DC2626;
+    --red-light: #FEE2E2;
+    --amber: #D97706;
+    --amber-light: #FEF3C7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--axa-blue);
+    padding: 1.75rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.04) 100%);
+  }
+
+  .header-left h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .header-left .subtitle {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.2rem;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: var(--axa-red);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.5rem;
+  }
+
+  .header-right {
+    text-align: right;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-right .week {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .header-right .date {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 3rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.15rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.15rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .span-2 { grid-column: span 2; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .grid-3 .card:nth-child(1) { animation-delay: 0.05s; }
+  .grid-3 .card:nth-child(2) { animation-delay: 0.1s; }
+  .grid-3 .card:nth-child(3) { animation-delay: 0.15s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--axa-blue);
+    margin-bottom: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .card-title .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--axa-red);
+    display: inline-block;
+  }
+
+  /* ── ALLOCATION MODELS ── */
+  .alloc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+
+  .alloc-card {
+    background: var(--surface-alt);
+    border-radius: 8px;
+    padding: 0.85rem;
+    text-align: center;
+    border: 1px solid var(--border-light);
+    transition: border-color 0.2s;
+  }
+
+  .alloc-card:hover {
+    border-color: var(--axa-blue-light);
+  }
+
+  .alloc-card .profile-name {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: var(--axa-blue);
+    margin-bottom: 0.6rem;
+  }
+
+  .alloc-bar {
+    height: 10px;
+    border-radius: 5px;
+    display: flex;
+    overflow: hidden;
+    margin-bottom: 0.6rem;
+  }
+
+  .alloc-bar .seg {
+    height: 100%;
+    transition: width 0.6s ease;
+  }
+
+  .alloc-bar .seg-equity { background: var(--axa-blue); }
+  .alloc-bar .seg-bond { background: #60A5FA; }
+  .alloc-bar .seg-alt { background: #A78BFA; }
+  .alloc-bar .seg-cash { background: #CBD5E1; }
+
+  .alloc-breakdown {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .alloc-breakdown span {
+    display: block;
+  }
+
+  .alloc-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+
+  /* ── FUND TABLE ── */
+  .fund-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .fund-table th {
+    text-align: left;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    padding: 0 0 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+  }
+
+  .fund-table th:not(:first-child) { text-align: right; }
+
+  .fund-table td {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.85rem;
+  }
+
+  .fund-table td:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fund-name {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .fund-cat {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    display: block;
+    margin-top: 0.1rem;
+  }
+
+  .positive { color: var(--green); }
+  .negative { color: var(--red); }
+  .neutral { color: var(--amber); }
+
+  .rating {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .pill {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+
+  .pill-buy { background: var(--green-light); color: var(--green); }
+  .pill-hold { background: var(--amber-light); color: var(--amber); }
+  .pill-new { background: var(--axa-blue-soft); color: var(--axa-blue); }
+
+  /* ── MACRO INDICATORS ── */
+  .macro-row {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .macro-row:last-child { border-bottom: none; }
+
+  .macro-label {
+    flex: 1;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  .macro-bar-wrap {
+    flex: 1.2;
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 3px;
+    margin: 0 0.75rem;
+    overflow: hidden;
+  }
+
+  .macro-bar {
+    height: 100%;
+    border-radius: 3px;
+  }
+
+  .macro-val {
+    font-size: 0.82rem;
+    font-weight: 700;
+    min-width: 55px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── STRUCTURED PRODUCTS ── */
+  .struct-item {
+    background: var(--surface-alt);
+    border-radius: 7px;
+    padding: 0.85rem;
+    margin-bottom: 0.6rem;
+    border-left: 3px solid var(--axa-blue);
+  }
+
+  .struct-item:last-child { margin-bottom: 0; }
+
+  .struct-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.3rem;
+  }
+
+  .struct-name {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+
+  .struct-coupon {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--axa-blue);
+  }
+
+  .struct-details {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .struct-tag {
+    display: inline-block;
+    background: var(--axa-blue-soft);
+    color: var(--axa-blue);
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 0.12rem 0.4rem;
+    border-radius: 3px;
+    margin-right: 0.3rem;
+  }
+
+  /* ── AGENDA ── */
+  .event-item {
+    display: flex;
+    gap: 0.7rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .event-item:last-child { border-bottom: none; }
+
+  .event-date {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    min-width: 44px;
+    font-weight: 600;
+    padding-top: 0.1rem;
+  }
+
+  .event-body {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .event-body strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ── CONVICTION BOX ── */
+  .conviction-box {
+    background: var(--axa-blue-soft);
+    border: 1px solid rgba(0,0,136,0.12);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .conviction-box h4 {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--axa-blue);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .conviction-box p {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ── PERFORMANCE GRID ── */
+  .perf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .perf-card {
+    background: var(--surface-alt);
+    border-radius: 7px;
+    padding: 0.75rem;
+    text-align: center;
+    border: 1px solid var(--border-light);
+  }
+
+  .perf-card .perf-label {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+
+  .perf-card .perf-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 0.2rem;
+    line-height: 1;
+  }
+
+  .perf-card .perf-sub {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 1.5rem;
+    padding: 1.25rem 2rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-left {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+
+  .footer-left strong {
+    color: var(--text);
+  }
+
+  .footer-right {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    max-width: 480px;
+    text-align: right;
+    line-height: 1.4;
+    font-style: italic;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .alloc-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .header { padding: 1.25rem; }
+    .container { padding: 1rem; }
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .span-2 { grid-column: span 1; }
+    .alloc-grid { grid-template-columns: 1fr 1fr; }
+    .perf-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="header">
+  <div class="header-left">
+    <h1>Advisory Desk — Synthèse Allocation & Fonds</h1>
+    <div class="subtitle">AXA Wealth Management · Gestion Conseillée · Gestion Privée</div>
+    <div class="header-badge">Comité d'Allocation d'Actifs</div>
+  </div>
+  <div class="header-right">
+    <div class="week">Semaine 10 · 2026</div>
+    <div class="date">03 — 07 mars 2026</div>
+  </div>
+</header>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div class="container">
+
+  <!-- ROW 1 : Allocation Models (full width) -->
+  <div class="grid-3">
+    <div class="card span-2">
+      <div class="card-title"><span class="dot"></span>Allocations modèles · Profils clients Gestion Privée</div>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.85rem; line-height:1.4;">
+        Répartition cible par profil de risque. Assurance-vie & contrats de capitalisation. Mise à jour post-comité d'allocation du 05/03/2026.
+      </p>
+      <div class="alloc-grid">
+        <div class="alloc-card">
+          <div class="profile-name">Prudent</div>
+          <div class="alloc-bar">
+            <div class="seg seg-equity" style="width:15%"></div>
+            <div class="seg seg-bond" style="width:55%"></div>
+            <div class="seg seg-alt" style="width:10%"></div>
+            <div class="seg seg-cash" style="width:20%"></div>
+          </div>
+          <div class="alloc-breakdown">
+            <span>Actions 15% · Obligations 55%</span>
+            <span>Alternatifs 10% · Monétaire 20%</span>
+          </div>
+        </div>
+        <div class="alloc-card">
+          <div class="profile-name">Équilibré</div>
+          <div class="alloc-bar">
+            <div class="seg seg-equity" style="width:35%"></div>
+            <div class="seg seg-bond" style="width:40%"></div>
+            <div class="seg seg-alt" style="width:15%"></div>
+            <div class="seg seg-cash" style="width:10%"></div>
+          </div>
+          <div class="alloc-breakdown">
+            <span>Actions 35% · Obligations 40%</span>
+            <span>Alternatifs 15% · Monétaire 10%</span>
+          </div>
+        </div>
+        <div class="alloc-card">
+          <div class="profile-name">Dynamique</div>
+          <div class="alloc-bar">
+            <div class="seg seg-equity" style="width:55%"></div>
+            <div class="seg seg-bond" style="width:25%"></div>
+            <div class="seg seg-alt" style="width:15%"></div>
+            <div class="seg seg-cash" style="width:5%"></div>
+          </div>
+          <div class="alloc-breakdown">
+            <span>Actions 55% · Obligations 25%</span>
+            <span>Alternatifs 15% · Monétaire 5%</span>
+          </div>
+        </div>
+        <div class="alloc-card">
+          <div class="profile-name">Offensif</div>
+          <div class="alloc-bar">
+            <div class="seg seg-equity" style="width:75%"></div>
+            <div class="seg seg-bond" style="width:10%"></div>
+            <div class="seg seg-alt" style="width:12%"></div>
+            <div class="seg seg-cash" style="width:3%"></div>
+          </div>
+          <div class="alloc-breakdown">
+            <span>Actions 75% · Obligations 10%</span>
+            <span>Alternatifs 12% · Monétaire 3%</span>
+          </div>
+        </div>
+      </div>
+      <div class="alloc-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--axa-blue)"></div>Actions</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#60A5FA"></div>Obligations</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#A78BFA"></div>Alternatifs / Structurés</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#CBD5E1"></div>Monétaire / Fonds €</div>
+      </div>
+
+      <div class="conviction-box">
+        <h4>Conviction du comité — mars 2026</h4>
+        <p>Surpondération actions européennes (value + mid caps) vs US. Allègement obligations souveraines longues (anticipation maintien BCE). Renforcement crédit IG Europe et dette émergente. Introduction produit structuré Autocall sur Euro Stoxx 50 (coupon 7.5%, barrière -40%). Maintien diversification Private Equity via AXA Secondary Fund VII.</p>
+      </div>
+    </div>
+
+    <!-- MACRO -->
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Environnement macro & taux</div>
+      <div class="perf-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="perf-card">
+          <div class="perf-label">Euro Stoxx 50</div>
+          <div class="perf-value positive">+12.3%</div>
+          <div class="perf-sub">YTD 2026</div>
+        </div>
+        <div class="perf-card">
+          <div class="perf-label">S&P 500</div>
+          <div class="perf-value negative">−2.2%</div>
+          <div class="perf-sub">YTD 2026</div>
+        </div>
+      </div>
+      <div class="macro-row">
+        <span class="macro-label">Taux BCE</span>
+        <div class="macro-bar-wrap"><div class="macro-bar" style="width:45%; background:var(--axa-blue);"></div></div>
+        <span class="macro-val">2.65%</span>
+      </div>
+      <div class="macro-row">
+        <span class="macro-label">Fed Funds</span>
+        <div class="macro-bar-wrap"><div class="macro-bar" style="width:62%; background:var(--axa-blue-light);"></div></div>
+        <span class="macro-val">4.25%</span>
+      </div>
+      <div class="macro-row">
+        <span class="macro-label">OAT 10 ans</span>
+        <div class="macro-bar-wrap"><div class="macro-bar" style="width:52%; background:#60A5FA;"></div></div>
+        <span class="macro-val">3.12%</span>
+      </div>
+      <div class="macro-row">
+        <span class="macro-label">Inflation 🇫🇷</span>
+        <div class="macro-bar-wrap"><div class="macro-bar" style="width:32%; background:var(--amber);"></div></div>
+        <span class="macro-val">1.8%</span>
+      </div>
+      <div class="macro-row">
+        <span class="macro-label">EUR/USD</span>
+        <div class="macro-bar-wrap"><div class="macro-bar" style="width:54%; background:var(--green);"></div></div>
+        <span class="macro-val">1.0834</span>
+      </div>
+      <div class="macro-row">
+        <span class="macro-label">Fonds € AXA</span>
+        <div class="macro-bar-wrap"><div class="macro-bar" style="width:40%; background:var(--axa-blue);"></div></div>
+        <span class="macro-val">2.50%</span>
+      </div>
+      <div class="macro-row">
+        <span class="macro-label">VIX</span>
+        <div class="macro-bar-wrap"><div class="macro-bar" style="width:38%; background:var(--amber);"></div></div>
+        <span class="macro-val neutral">23.4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2 : Fund Selection + Structured Products -->
+  <div class="grid-2">
+
+    <!-- FUND SELECTION -->
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Sélection OPCVM · Convictions du mois</div>
+      <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:0.6rem;">
+        Architecture ouverte — 80+ sociétés de gestion partenaires. UC disponibles sur contrats AV Gestion Privée.
+      </p>
+      <table class="fund-table">
+        <thead>
+          <tr>
+            <th>Fonds</th>
+            <th>Perf YTD</th>
+            <th>Note MS</th>
+            <th>Signal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="fund-name">Comgest Growth Europe</span><span class="fund-cat">Actions Europe · Quality Growth</span></td>
+            <td class="positive">+9.4%</td>
+            <td><span class="rating">★★★★★</span></td>
+            <td><span class="pill pill-buy">Renforcer</span></td>
+          </tr>
+          <tr>
+            <td><span class="fund-name">AXA WF Euro Credit Total Return</span><span class="fund-cat">Obligations · Crédit IG Europe</span></td>
+            <td class="positive">+2.1%</td>
+            <td><span class="rating">★★★★</span></td>
+            <td><span class="pill pill-buy">Renforcer</span></td>
+          </tr>
+          <tr>
+            <td><span class="fund-name">Carmignac Patrimoine</span><span class="fund-cat">Diversifié · Flexible</span></td>
+            <td class="positive">+4.7%</td>
+            <td><span class="rating">★★★</span></td>
+            <td><span class="pill pill-hold">Maintenir</span></td>
+          </tr>
+          <tr>
+            <td><span class="fund-name">Pictet Global Megatrend</span><span class="fund-cat">Actions Monde · Thématique</span></td>
+            <td class="positive">+6.2%</td>
+            <td><span class="rating">★★★★</span></td>
+            <td><span class="pill pill-buy">Renforcer</span></td>
+          </tr>
+          <tr>
+            <td><span class="fund-name">BNPP Obli Crédit Euro ISR</span><span class="fund-cat">Obligations · Crédit Euro ISR</span></td>
+            <td class="positive">+1.8%</td>
+            <td><span class="rating">★★★★</span></td>
+            <td><span class="pill pill-new">Nouveau</span></td>
+          </tr>
+          <tr>
+            <td><span class="fund-name">Lazard Small Caps France</span><span class="fund-cat">Actions France · Small Caps</span></td>
+            <td class="positive">+11.3%</td>
+            <td><span class="rating">★★★★★</span></td>
+            <td><span class="pill pill-buy">Renforcer</span></td>
+          </tr>
+          <tr>
+            <td><span class="fund-name">M&G (Lux) Optimal Income</span><span class="fund-cat">Diversifié · Obligataire flexible</span></td>
+            <td class="positive">+3.1%</td>
+            <td><span class="rating">★★★★</span></td>
+            <td><span class="pill pill-hold">Maintenir</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- STRUCTURED PRODUCTS + AGENDA -->
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Produits structurés · Pipeline mars 2026</div>
+      <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:0.6rem;">
+        Solutions éligibles AV & capitalisation. Souscription via advisory desk.
+      </p>
+
+      <div class="struct-item">
+        <div class="struct-header">
+          <span class="struct-name">Autocall Euro Stoxx 50</span>
+          <span class="struct-coupon">Coupon 7.5%</span>
+        </div>
+        <div class="struct-details">
+          <span class="struct-tag">Autocall</span>
+          <span class="struct-tag">Rappel trimestriel</span>
+          <span class="struct-tag">Barrière -40%</span><br>
+          Maturité 10 ans · Rappel dès 12 mois si Euro Stoxx 50 ≥ niveau initial · Protection capital à -40% à échéance.
+        </div>
+      </div>
+
+      <div class="struct-item">
+        <div class="struct-header">
+          <span class="struct-name">Phoenix Mémoire CAC 40</span>
+          <span class="struct-coupon">Coupon 6.8%</span>
+        </div>
+        <div class="struct-details">
+          <span class="struct-tag">Phoenix</span>
+          <span class="struct-tag">Effet mémoire</span>
+          <span class="struct-tag">Barrière -30%</span><br>
+          Coupon conditionnel trimestriel si CAC 40 ≥ -30% du strike. Effet mémoire sur coupons non versés. Rappel annuel.
+        </div>
+      </div>
+
+      <div class="struct-item">
+        <div class="struct-header">
+          <span class="struct-name">Athéna ESG World</span>
+          <span class="struct-coupon">Coupon 5.2%</span>
+        </div>
+        <div class="struct-details">
+          <span class="struct-tag">Athéna</span>
+          <span class="struct-tag">ESG</span>
+          <span class="struct-tag">Barrière -50%</span><br>
+          Sous-jacent MSCI World ESG Leaders. Capital garanti si indice ≥ -50% à échéance. Rappel semestriel dès 6 mois.
+        </div>
+      </div>
+
+      <div style="margin-top:1rem;">
+        <div class="card-title" style="margin-bottom:0.6rem;"><span class="dot"></span>Agenda · Semaine 11</div>
+        <div class="event-item">
+          <span class="event-date">Mar 11</span>
+          <div class="event-body"><strong>🇺🇸 CPI US</strong> — Consensus 2.8%. Un chiffre sous 2.7% relancerait les anticipations de baisse de taux Fed.</div>
+        </div>
+        <div class="event-item">
+          <span class="event-date">Jeu 13</span>
+          <div class="event-body"><strong>🇪🇺 Réunion BCE</strong> — Maintien attendu. Forward guidance clé pour anticipations avril.</div>
+        </div>
+        <div class="event-item">
+          <span class="event-date">Jeu 13</span>
+          <div class="event-body"><strong>AXA · Comité de sélection de fonds</strong> — Revue trimestrielle UC. Intégration nouveaux fonds ISR.</div>
+        </div>
+        <div class="event-item">
+          <span class="event-date">Ven 14</span>
+          <div class="event-body"><strong>Clôture souscription</strong> — Autocall Euro Stoxx 50 (coupon 7.5%). Dernier jour pour les ordres clients.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="footer-left">
+    Conçu par <strong>Simon Anderson</strong> · Candidat alternance Gestion Conseillée · AXA France<br>
+    <span style="font-size:0.7rem;">IAE Lyon 3 · Master Gestion de Patrimoine (sept. 2026) · anderson.simon69@icloud.com</span>
+  </div>
+  <div class="footer-right">
+    Ce document est un prototype de synthèse hebdomadaire à usage démonstratif. Les données présentées sont illustratives et ne constituent pas des recommandations d'investissement.
+  </div>
+</footer>
+
+</body>
+</html>
